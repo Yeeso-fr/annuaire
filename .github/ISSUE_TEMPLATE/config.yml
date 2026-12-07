@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Écrire à Yeeso
+    url: mailto:contact@yeeso.org
+    about: Pour toute autre question, ou pour une demande sans compte GitHub.

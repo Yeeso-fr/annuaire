@@ -1,0 +1,15 @@
+name: Retirer une fiche
+description: Ne plus apparaître dans l'annuaire. La fiche et son historique sont effacés.
+title: "Retrait : "
+labels: ["retrait"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour un retrait sans laisser de trace publique, écrivez plutôt à contact@yeeso.org.
+  - type: input
+    id: nom
+    attributes:
+      label: Nom de la fiche à retirer
+    validations:
+      required: true

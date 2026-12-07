@@ -1,0 +1,30 @@
+# Rebuilds the website when a profile changes on main.
+# Needs the SITE_DISPATCH_TOKEN secret: a fine-grained token limited to the
+# website repository, with "Contents: read and write" (required by the
+# repository_dispatch API).
+name: Mettre à jour le site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "personnes/**"
+      - "entreprises/**"
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher la reconstruction du site
+        env:
+          TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Secret SITE_DISPATCH_TOKEN absent : le site se mettra à jour à sa prochaine reconstruction de nuit."
+            exit 0
+          fi
+          curl --fail -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Yeeso-fr/Yeeso-fr.github.io/dispatches \
+            -d '{"event_type":"annuaire-updated"}'

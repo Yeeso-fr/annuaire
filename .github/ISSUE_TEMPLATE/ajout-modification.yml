@@ -1,0 +1,68 @@
+name: Ajouter ou modifier une fiche
+description: Apparaître dans l'annuaire de Yeeso, ou mettre à jour sa fiche.
+title: "Fiche : "
+labels: ["fiche"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette demande est publique (le dépôt l'est). N'y mettez ni email, ni téléphone, ni adresse.
+        Une personne de l'équipe Yeeso crée ou met à jour la fiche, puis vous prévient.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type de fiche
+      options:
+        - Personne
+        - Entreprise ou organisation
+    validations:
+      required: true
+  - type: input
+    id: nom
+    attributes:
+      label: Nom (tel qu'il doit apparaître)
+    validations:
+      required: true
+  - type: input
+    id: metier
+    attributes:
+      label: Métier (facultatif)
+  - type: input
+    id: ville
+    attributes:
+      label: Ville (facultatif)
+  - type: input
+    id: roles
+    attributes:
+      label: Rôle(s) chez Yeeso
+      description: "Par exemple : Yeeso leader de l'antenne de Rennes, membre de la squad Animation, mécène…"
+    validations:
+      required: true
+  - type: input
+    id: depuis
+    attributes:
+      label: Chez Yeeso depuis (année, facultatif)
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Pourquoi je soutiens Yeeso (facultatif)
+      description: Quelques phrases, publiées telles quelles.
+  - type: input
+    id: linkedin
+    attributes:
+      label: Lien LinkedIn (facultatif)
+  - type: markdown
+    attributes:
+      value: |
+        **Photo ou logo (facultatif)** : glissez l'image dans le champ ci-dessous. Carrée de préférence, 300 Ko maximum.
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo ou logo
+  - type: checkboxes
+    id: consentement
+    attributes:
+      label: Consentement
+      options:
+        - label: "J'accepte que ces informations soient publiées sur l'annuaire du site yeeso.org et dans ce dépôt public. Je peux demander leur retrait à tout moment (voir RGPD.md)."
+          required: true
